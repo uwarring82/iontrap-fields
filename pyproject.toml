@@ -1,0 +1,37 @@
+# SPDX-License-Identifier: MIT
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "iontrap-fields"
+version = "0.0.0.dev0"                     # M0 bootstrap; v0.1.0 is release-gated (see task card)
+description = "Quasistatic electromagnetic fields and pseudopotentials for trapped-ion traps — the field substrate beneath iontrap-structure"
+readme = "README.md"
+requires-python = ">=3.11"                 # matches iontrap-dynamics / iontrap-structure
+license = "MIT"
+license-files = ["LICENCE"]
+authors = [{ name = "U. Warring", email = "ulrich.warring@physik.uni-freiburg.de" }]
+keywords = ["trapped-ions", "ion-trap", "pseudopotential", "surface-electrode-trap", "penning-trap", "electrostatics"]
+dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
+# NOTE: iontrap-structure is deliberately NOT a dependency. Dependency direction is
+# fields -> structure -> dynamics; fields must not acquire a runtime dep on structure.
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
+docs = ["mkdocs-material>=9"]              # siblings use MkDocs
+
+[project.urls]
+Homepage = "https://github.com/uwarring82/iontrap-fields"
+Repository = "https://github.com/uwarring82/iontrap-fields"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/iontrap_fields"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
