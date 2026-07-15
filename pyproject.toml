@@ -13,9 +13,19 @@ license = "MIT"
 license-files = ["LICENCE"]
 authors = [{ name = "U. Warring", email = "ulrich.warring@physik.uni-freiburg.de" }]
 keywords = ["trapped-ions", "ion-trap", "pseudopotential", "surface-electrode-trap", "penning-trap", "electrostatics"]
-dependencies = ["numpy>=1.24,<3", "scipy>=1.10,<2"]
-# NOTE: iontrap-structure is deliberately NOT a dependency. Dependency direction is
-# fields -> structure -> dynamics; fields must not acquire a runtime dep on structure.
+classifiers = [
+  "Development Status :: 2 - Pre-Alpha",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics",
+  "Typing :: Typed",
+]
+dependencies = ["numpy>=1.24,<3"]         # M0 uses numpy only; scipy returns in Spike A with the solvers that need it
+# NOTE: iontrap-structure is deliberately NOT a dependency. The IMPORT direction is
+# structure -> fields and dynamics -> structure (the data/stack flow reads
+# fields -> structure -> dynamics). fields must not acquire a runtime dep on structure.
 
 [project.optional-dependencies]
 dev = ["pytest>=8", "mypy>=1.10", "ruff>=0.5"]
@@ -29,7 +39,10 @@ Repository = "https://github.com/uwarring82/iontrap-fields"
 packages = ["src/iontrap_fields"]
 
 [tool.mypy]
-python_version = "3.11"
+# Analysis target 3.12 (not 3.11): modern numpy stubs use PEP 695 `type` statements
+# that mypy parses only at >=3.12. Runtime support stays >=3.11 — the 3.11 CI leg
+# exercises it via pytest, and ruff's target-version is py311.
+python_version = "3.12"
 strict = true
 
 [tool.ruff]

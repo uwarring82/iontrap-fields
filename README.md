@@ -18,8 +18,10 @@ which in turn feeds [`iontrap-dynamics`](https://github.com/uwarring82/iontrap-d
 The field layer is **species-agnostic**: it emits the DC scalar potential, the
 complex RF scalar phasor, and (for Penning) a static magnetic field, with
 derivatives. Species weighting (charge, mass, RF frequency) is applied downstream
-in `structure`. See `logbook.md` for the development narrative and the decision
-trail, and the deliberation log for the rationale (decisions D1-D12).
+in `structure`. See `logbook.md` for the development narrative and decision trail,
+and the task card in `taskcards/` for milestones and rationale. (The frozen
+*deliberation log v1.0* is the internal source of truth behind decisions D1-D12; it
+is referenced throughout but is not distributed with this repository.)
 
 ## Install (development)
 
@@ -27,4 +29,7 @@ trail, and the deliberation log for the rationale (decisions D1-D12).
 pip install -e ".[dev]"
 ```
 
-Licence: MIT (clean-room; implemented from published methods).
+Licence: MIT. The field models are **independently implemented from published
+methods** — a documented best-effort clean-room *discipline*, not a legal non-access
+guarantee. No field models are implemented yet; the first lands in Spike A (see the
+task card).

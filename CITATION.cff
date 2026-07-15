@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: iontrap-fields
+abstract: >-
+  Quasistatic electromagnetic fields and pseudopotentials for trapped-ion traps —
+  the field substrate beneath iontrap-structure.
+type: software
+authors:
+  - family-names: Warring
+    given-names: Ulrich
+    orcid: "https://orcid.org/0000-0001-8081-9718"
+    affiliation: "University of Freiburg, Physikalisches Institut"
+license: MIT
+repository-code: "https://github.com/uwarring82/iontrap-fields"
+version: 0.0.0.dev0
+keywords:
+  - trapped-ions
+  - ion-trap
+  - pseudopotential
+  - surface-electrode-trap
+  - penning-trap
+  - electrostatics
